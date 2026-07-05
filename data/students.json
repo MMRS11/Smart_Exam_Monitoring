@@ -1,0 +1,14 @@
+{
+  "active_student_id": "STU-001",
+  "students": [
+    {
+      "id": "STU-001",
+      "name": "Ahmed Mohamed Hassan",
+      "seat_number": "A-14",
+      "student_id": "2024001234",
+      "exam_name": "Final Mathematics Exam",
+      "room": "Hall B",
+      "photo": "assets/default_student.png"
+    }
+  ]
+}

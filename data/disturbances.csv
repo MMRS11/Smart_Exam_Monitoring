@@ -1,0 +1,447 @@
+timestamp,violation_type,label,detail
+2026-06-18 16:24:25,test,test,detection test
+2026-06-18 16:26:15,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 16:26:30,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 16:26:46,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 16:27:02,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 16:27:17,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 16:27:33,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 16:27:48,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 16:28:08,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 16:28:23,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 16:28:39,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 16:28:53,phone,Mobile Phone Usage,PHONE DETECTED
+2026-06-18 16:28:55,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 16:29:10,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 16:29:23,phone,Mobile Phone Usage,PHONE DETECTED
+2026-06-18 16:29:26,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 16:29:40,phone,Mobile Phone Usage,PHONE DETECTED
+2026-06-18 16:29:41,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 16:29:57,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 16:30:12,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 16:30:28,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 16:30:28,phone,Mobile Phone Usage,PHONE DETECTED
+2026-06-18 16:30:44,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 16:30:49,phone,Mobile Phone Usage,PHONE DETECTED
+2026-06-18 16:30:59,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 16:31:15,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 16:31:30,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 16:31:32,eye_cheating,Suspicious Eye Movement,EYE CHEATING ALERT
+2026-06-18 16:31:44,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 16:31:46,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 16:31:51,phone,Mobile Phone Usage,PHONE DETECTED
+2026-06-18 16:31:53,eye_cheating,Suspicious Eye Movement,EYE CHEATING ALERT
+2026-06-18 16:31:59,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 16:32:01,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 16:32:07,phone,Mobile Phone Usage,PHONE DETECTED
+2026-06-18 16:32:12,eye_cheating,Suspicious Eye Movement,EYE CHEATING ALERT
+2026-06-18 16:32:15,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 16:32:17,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 16:32:22,phone,Mobile Phone Usage,PHONE DETECTED
+2026-06-18 16:32:30,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 16:32:32,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 16:32:36,eye_cheating,Suspicious Eye Movement,EYE CHEATING ALERT
+2026-06-18 16:32:38,phone,Mobile Phone Usage,PHONE DETECTED
+2026-06-18 16:32:46,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 16:32:48,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 16:33:01,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 16:33:04,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 16:33:17,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 16:33:19,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 16:33:32,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 16:33:35,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 16:33:48,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 16:33:50,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 16:34:04,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 16:34:06,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 16:34:20,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 16:34:22,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 16:34:35,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 16:34:37,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 16:34:51,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 16:34:53,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 16:35:07,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 16:35:08,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 16:35:17,eye_cheating,Suspicious Eye Movement,EYE CHEATING ALERT
+2026-06-18 16:35:22,phone,Mobile Phone Usage,PHONE DETECTED
+2026-06-18 16:35:23,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 16:35:24,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 16:35:40,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 16:35:40,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 16:35:44,phone,Mobile Phone Usage,PHONE DETECTED
+2026-06-18 16:35:55,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 16:35:56,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 16:36:11,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 16:36:11,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 16:36:15,eye_cheating,Suspicious Eye Movement,EYE CHEATING ALERT
+2026-06-18 16:36:27,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 16:36:27,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 16:36:30,phone,Mobile Phone Usage,PHONE DETECTED
+2026-06-18 16:36:43,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 16:36:43,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 16:36:48,phone,Mobile Phone Usage,PHONE DETECTED
+2026-06-18 16:36:59,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 16:36:59,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 16:37:03,phone,Mobile Phone Usage,PHONE DETECTED
+2026-06-18 16:37:14,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 16:37:14,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 16:37:16,phone,Mobile Phone Usage,PHONE DETECTED
+2026-06-18 16:37:30,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 16:37:30,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 16:37:32,phone,Mobile Phone Usage,PHONE DETECTED
+2026-06-18 16:37:38,eye_cheating,Suspicious Eye Movement,EYE CHEATING ALERT
+2026-06-18 16:37:46,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 16:37:46,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 16:37:48,phone,Mobile Phone Usage,PHONE DETECTED
+2026-06-18 16:38:01,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 16:38:11,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 16:38:16,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 16:38:27,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 16:38:32,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 16:38:42,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 16:38:48,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 16:38:58,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 16:39:03,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 16:39:14,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 16:39:19,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 16:39:29,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 16:39:35,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 16:39:45,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 16:39:48,phone,Mobile Phone Usage,PHONE DETECTED
+2026-06-18 16:39:50,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 16:39:59,eye_cheating,Suspicious Eye Movement,EYE CHEATING ALERT
+2026-06-18 16:40:03,phone,Mobile Phone Usage,PHONE DETECTED
+2026-06-18 16:40:06,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 16:40:06,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 16:40:21,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 16:40:21,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 16:40:22,phone,Mobile Phone Usage,PHONE DETECTED
+2026-06-18 16:40:30,phone,Mobile Phone Usage,PHONE DETECTED
+2026-06-18 16:40:37,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 16:40:42,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 16:40:55,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 16:41:00,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 16:41:11,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 16:41:11,phone,Mobile Phone Usage,PHONE DETECTED
+2026-06-18 16:41:17,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 16:41:26,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 16:41:27,phone,Mobile Phone Usage,PHONE DETECTED
+2026-06-18 16:41:32,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 16:41:42,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 16:41:47,phone,Mobile Phone Usage,PHONE DETECTED
+2026-06-18 16:41:48,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 16:41:57,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 16:42:04,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 16:42:12,phone,Mobile Phone Usage,PHONE DETECTED
+2026-06-18 16:42:13,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 16:42:20,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 16:42:22,phone,Mobile Phone Usage,PHONE DETECTED
+2026-06-18 16:42:35,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 16:42:38,phone,Mobile Phone Usage,PHONE DETECTED
+2026-06-18 16:42:50,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 16:42:58,phone,Mobile Phone Usage,PHONE DETECTED
+2026-06-18 16:43:01,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 16:43:06,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 16:43:16,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 16:43:26,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 16:43:27,eye_cheating,Suspicious Eye Movement,EYE CHEATING ALERT
+2026-06-18 16:43:32,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 16:43:41,phone,Mobile Phone Usage,PHONE DETECTED
+2026-06-18 16:43:42,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 16:43:47,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 16:43:57,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 16:44:04,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 16:44:13,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 16:44:19,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 16:44:29,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 16:44:35,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 16:44:44,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 16:44:51,phone,Mobile Phone Usage,PHONE DETECTED
+2026-06-18 16:45:00,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 16:45:01,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 16:45:09,phone,Mobile Phone Usage,PHONE DETECTED
+2026-06-18 16:45:19,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 16:45:19,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 16:45:19,eye_cheating,Suspicious Eye Movement,EYE CHEATING ALERT
+2026-06-18 16:45:26,phone,Mobile Phone Usage,PHONE DETECTED
+2026-06-18 16:45:35,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 16:45:35,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 16:45:39,phone,Mobile Phone Usage,PHONE DETECTED
+2026-06-18 16:45:50,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 16:45:50,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 16:45:56,phone,Mobile Phone Usage,PHONE DETECTED
+2026-06-18 16:46:05,phone,Mobile Phone Usage,PHONE DETECTED
+2026-06-18 16:46:06,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 16:46:06,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 16:46:15,phone,Mobile Phone Usage,PHONE DETECTED
+2026-06-18 16:46:21,phone,Mobile Phone Usage,PHONE DETECTED
+2026-06-18 16:46:21,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 16:46:22,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 16:46:37,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 16:46:37,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 16:46:44,phone,Mobile Phone Usage,PHONE DETECTED
+2026-06-18 16:46:53,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 16:46:53,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 16:47:09,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 16:47:12,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 16:47:24,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 16:47:27,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 16:47:35,eye_cheating,Suspicious Eye Movement,EYE CHEATING ALERT
+2026-06-18 16:47:40,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 16:47:43,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 16:47:55,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 16:47:59,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 16:48:11,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 16:48:14,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 16:48:26,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 16:48:30,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 16:48:42,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 16:48:45,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 16:48:57,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 16:49:01,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 16:49:15,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 16:49:16,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 16:49:31,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 16:49:33,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 16:49:33,phone,Mobile Phone Usage,PHONE DETECTED
+2026-06-18 16:50:01,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 16:50:17,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 16:50:32,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 16:50:48,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 16:51:03,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 16:51:19,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 16:51:34,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 16:51:50,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 16:52:05,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 16:52:21,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 16:52:36,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 16:52:48,phone,Mobile Phone Usage,PHONE DETECTED
+2026-06-18 16:53:00,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 16:53:16,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 16:53:24,phone,Mobile Phone Usage,PHONE DETECTED
+2026-06-18 16:53:31,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 16:53:47,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 16:54:02,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 16:54:09,phone,Mobile Phone Usage,PHONE DETECTED
+2026-06-18 16:54:18,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 16:54:32,phone,Mobile Phone Usage,PHONE DETECTED
+2026-06-18 16:54:34,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 16:54:49,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 16:55:00,phone,Mobile Phone Usage,PHONE DETECTED
+2026-06-18 16:55:05,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 16:55:38,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 16:55:40,phone,Mobile Phone Usage,PHONE DETECTED
+2026-06-18 16:55:54,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 16:56:09,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 16:56:25,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 16:56:27,phone,Mobile Phone Usage,PHONE DETECTED
+2026-06-18 16:56:40,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 16:56:42,phone,Mobile Phone Usage,PHONE DETECTED
+2026-06-18 16:56:56,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 16:56:58,phone,Mobile Phone Usage,PHONE DETECTED
+2026-06-18 16:57:13,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 16:57:16,phone,Mobile Phone Usage,PHONE DETECTED
+2026-06-18 16:57:28,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 16:57:57,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 16:58:12,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 16:58:28,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 16:58:34,phone,Mobile Phone Usage,PHONE DETECTED
+2026-06-18 16:58:44,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 16:58:59,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 16:59:12,phone,Mobile Phone Usage,PHONE DETECTED
+2026-06-18 16:59:15,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 16:59:56,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 17:00:42,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 17:01:00,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 17:01:16,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 17:01:45,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 17:02:01,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 17:02:16,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 17:02:32,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 17:02:47,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 17:03:03,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 17:03:18,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 17:03:34,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 17:03:50,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 17:04:05,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 17:04:21,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 17:04:36,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 17:05:23,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 17:05:39,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 17:05:57,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 17:06:12,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 17:06:28,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 17:06:43,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 17:06:59,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 17:07:15,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 17:07:27,eye_cheating,Suspicious Eye Movement,EYE CHEATING ALERT
+2026-06-18 17:07:30,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 17:08:12,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 17:08:27,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 17:08:43,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 17:08:59,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 17:09:15,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 17:09:30,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 17:09:46,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 17:10:11,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 17:10:27,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 17:10:30,eye_cheating,Suspicious Eye Movement,EYE CHEATING ALERT
+2026-06-18 17:10:42,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 17:10:58,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 17:11:13,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 17:11:29,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 17:11:44,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 17:12:00,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 17:12:06,phone,Mobile Phone Usage,PHONE DETECTED
+2026-06-18 17:12:15,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 17:12:31,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 17:12:50,phone,Mobile Phone Usage,PHONE DETECTED
+2026-06-18 17:12:57,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 17:13:05,phone,Mobile Phone Usage,PHONE DETECTED
+2026-06-18 17:13:12,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 17:13:21,phone,Mobile Phone Usage,PHONE DETECTED
+2026-06-18 17:13:28,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 17:13:36,phone,Mobile Phone Usage,PHONE DETECTED
+2026-06-18 17:13:43,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 17:13:59,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 17:14:06,phone,Mobile Phone Usage,PHONE DETECTED
+2026-06-18 17:14:14,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 17:14:22,phone,Mobile Phone Usage,PHONE DETECTED
+2026-06-18 17:14:30,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 17:14:37,phone,Mobile Phone Usage,PHONE DETECTED
+2026-06-18 17:14:45,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 17:14:53,phone,Mobile Phone Usage,PHONE DETECTED
+2026-06-18 17:15:01,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 17:15:08,phone,Mobile Phone Usage,PHONE DETECTED
+2026-06-18 17:15:16,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 17:15:24,phone,Mobile Phone Usage,PHONE DETECTED
+2026-06-18 17:15:32,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 17:15:39,phone,Mobile Phone Usage,PHONE DETECTED
+2026-06-18 17:15:47,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 17:21:33,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 17:21:49,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 17:22:04,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 17:22:05,phone,Mobile Phone Usage,PHONE DETECTED
+2026-06-18 17:22:20,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 17:22:21,phone,Mobile Phone Usage,PHONE DETECTED
+2026-06-18 17:22:35,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 17:22:36,phone,Mobile Phone Usage,PHONE DETECTED
+2026-06-18 17:22:51,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 17:22:52,phone,Mobile Phone Usage,PHONE DETECTED
+2026-06-18 17:23:06,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 17:23:07,phone,Mobile Phone Usage,PHONE DETECTED
+2026-06-18 17:23:22,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 17:23:23,phone,Mobile Phone Usage,PHONE DETECTED
+2026-06-18 17:23:37,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 17:23:38,phone,Mobile Phone Usage,PHONE DETECTED
+2026-06-18 17:23:53,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 17:23:56,phone,Mobile Phone Usage,PHONE DETECTED
+2026-06-18 17:24:08,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 17:24:11,phone,Mobile Phone Usage,PHONE DETECTED
+2026-06-18 17:24:24,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 17:24:29,phone,Mobile Phone Usage,PHONE DETECTED
+2026-06-18 17:24:39,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 17:24:45,phone,Mobile Phone Usage,PHONE DETECTED
+2026-06-18 17:24:54,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 17:25:04,phone,Mobile Phone Usage,PHONE DETECTED
+2026-06-18 17:25:10,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 17:25:20,phone,Mobile Phone Usage,PHONE DETECTED
+2026-06-18 17:25:26,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 17:25:35,phone,Mobile Phone Usage,PHONE DETECTED
+2026-06-18 17:25:41,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 17:25:51,phone,Mobile Phone Usage,PHONE DETECTED
+2026-06-18 17:25:57,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 17:26:06,phone,Mobile Phone Usage,PHONE DETECTED
+2026-06-18 17:26:12,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 17:26:22,phone,Mobile Phone Usage,PHONE DETECTED
+2026-06-18 17:26:28,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 17:26:37,phone,Mobile Phone Usage,PHONE DETECTED
+2026-06-18 17:26:43,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 17:26:53,phone,Mobile Phone Usage,PHONE DETECTED
+2026-06-18 17:26:58,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 17:27:08,phone,Mobile Phone Usage,PHONE DETECTED
+2026-06-18 17:27:14,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 17:27:24,phone,Mobile Phone Usage,PHONE DETECTED
+2026-06-18 17:27:29,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 17:27:39,phone,Mobile Phone Usage,PHONE DETECTED
+2026-06-18 17:27:45,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 17:29:30,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 17:29:45,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 17:30:01,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 17:30:16,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 17:30:31,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-18 17:30:41,phone,Mobile Phone Usage,PHONE DETECTED
+2026-06-18 17:31:57,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-27 14:57:28,phone,Mobile Phone Usage,PHONE DETECTED
+2026-06-27 14:57:50,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-27 14:57:59,phone,Mobile Phone Usage,PHONE DETECTED
+2026-06-27 14:58:06,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-27 14:58:22,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-27 14:58:37,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-27 14:58:54,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-27 14:58:55,eye_cheating,Suspicious Eye Movement,EYE CHEATING ALERT
+2026-06-27 14:59:10,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-27 14:59:27,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-27 14:59:42,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-27 14:59:58,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-27 15:00:11,eye_cheating,Suspicious Eye Movement,EYE CHEATING ALERT
+2026-06-27 15:00:16,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-27 15:00:38,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-27 15:00:38,eye_cheating,Suspicious Eye Movement,EYE CHEATING ALERT
+2026-06-27 15:00:54,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-27 15:01:09,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-27 16:38:07,phone,Mobile Phone Usage,PHONE DETECTED
+2026-06-27 16:38:25,phone,Mobile Phone Usage,PHONE DETECTED
+2026-06-27 16:38:49,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-27 16:38:50,eye_cheating,Suspicious Eye Movement,EYE CHEATING ALERT
+2026-06-27 16:42:31,phone,Mobile Phone Usage,PHONE DETECTED
+2026-06-27 16:42:47,phone,Mobile Phone Usage,PHONE DETECTED
+2026-06-27 16:43:03,phone,Mobile Phone Usage,PHONE DETECTED
+2026-06-27 16:43:19,phone,Mobile Phone Usage,PHONE DETECTED
+2026-06-27 16:43:38,phone,Mobile Phone Usage,PHONE DETECTED
+2026-06-27 16:43:42,look_away,Head Turn Away,HEAD TURN ALERT
+2026-06-27 16:43:57,phone,Mobile Phone Usage,PHONE DETECTED
+2026-06-27 16:44:12,phone,Mobile Phone Usage,PHONE DETECTED
+2026-06-27 16:44:29,phone,Mobile Phone Usage,PHONE DETECTED
+2026-06-27 16:44:44,phone,Mobile Phone Usage,PHONE DETECTED
+2026-06-27 16:45:00,phone,Mobile Phone Usage,PHONE DETECTED
+2026-06-27 16:45:16,phone,Mobile Phone Usage,PHONE DETECTED
+2026-07-05 15:28:37,look_away,Head Turn Away,HEAD TURN ALERT
+2026-07-05 15:28:53,look_away,Head Turn Away,HEAD TURN ALERT
+2026-07-05 15:29:13,look_away,Head Turn Away,HEAD TURN ALERT
+2026-07-05 15:29:29,look_away,Head Turn Away,HEAD TURN ALERT
+2026-07-05 15:29:45,look_away,Head Turn Away,HEAD TURN ALERT
+2026-07-05 15:29:46,eye_cheating,Suspicious Eye Movement,EYE CHEATING ALERT
+2026-07-05 15:30:01,look_away,Head Turn Away,HEAD TURN ALERT
+2026-07-05 15:30:16,look_away,Head Turn Away,HEAD TURN ALERT
+2026-07-05 15:30:32,look_away,Head Turn Away,HEAD TURN ALERT
+2026-07-05 15:30:47,look_away,Head Turn Away,HEAD TURN ALERT
+2026-07-05 15:31:03,look_away,Head Turn Away,HEAD TURN ALERT
+2026-07-05 15:31:18,look_away,Head Turn Away,HEAD TURN ALERT
+2026-07-05 15:31:34,look_away,Head Turn Away,HEAD TURN ALERT
+2026-07-05 15:31:41,phone,Mobile Phone Usage,PHONE DETECTED
+2026-07-05 15:31:49,look_away,Head Turn Away,HEAD TURN ALERT
+2026-07-05 15:32:05,look_away,Head Turn Away,HEAD TURN ALERT
+2026-07-05 15:32:21,look_away,Head Turn Away,HEAD TURN ALERT
+2026-07-05 15:32:36,look_away,Head Turn Away,HEAD TURN ALERT
+2026-07-05 15:32:52,look_away,Head Turn Away,HEAD TURN ALERT
+2026-07-05 15:33:07,look_away,Head Turn Away,HEAD TURN ALERT
+2026-07-05 15:33:23,phone,Mobile Phone Usage,PHONE DETECTED
+2026-07-05 15:33:23,look_away,Head Turn Away,HEAD TURN ALERT
+2026-07-05 15:33:41,phone,Mobile Phone Usage,PHONE DETECTED
+2026-07-05 15:33:43,look_away,Head Turn Away,HEAD TURN ALERT
+2026-07-05 15:33:58,look_away,Head Turn Away,HEAD TURN ALERT
+2026-07-05 15:34:14,look_away,Head Turn Away,HEAD TURN ALERT
+2026-07-05 15:34:30,look_away,Head Turn Away,HEAD TURN ALERT
+2026-07-05 15:34:46,look_away,Head Turn Away,HEAD TURN ALERT
+2026-07-05 15:34:51,eye_cheating,Suspicious Eye Movement,EYE CHEATING ALERT
+2026-07-05 15:35:01,look_away,Head Turn Away,HEAD TURN ALERT
+2026-07-05 15:35:17,look_away,Head Turn Away,HEAD TURN ALERT
+2026-07-05 15:35:32,look_away,Head Turn Away,HEAD TURN ALERT
+2026-07-05 15:35:48,look_away,Head Turn Away,HEAD TURN ALERT
+2026-07-05 15:36:04,look_away,Head Turn Away,HEAD TURN ALERT
+2026-07-05 15:36:14,phone,Mobile Phone Usage,PHONE DETECTED
+2026-07-05 15:36:22,look_away,Head Turn Away,HEAD TURN ALERT
+2026-07-05 15:36:23,eye_cheating,Suspicious Eye Movement,EYE CHEATING ALERT
+2026-07-05 15:36:38,look_away,Head Turn Away,HEAD TURN ALERT
+2026-07-05 15:36:54,look_away,Head Turn Away,HEAD TURN ALERT

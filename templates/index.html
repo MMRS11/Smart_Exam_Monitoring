@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <title>SEM Command Center — Smart Exam Monitor</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg0: #06080f;
+            --bg1: #0c101c;
+            --bg2: #111827;
+            --bg3: #1a2235;
+            --border: rgba(56, 189, 248, 0.12);
+            --border2: rgba(255,255,255,0.06);
+            --text: #e2e8f0;
+            --muted: #64748b;
+            --accent: #22d3ee;
+            --accent2: #6366f1;
+            --ok: #34d399;
+            --warn: #fbbf24;
+            --danger: #f87171;
+            --glow: rgba(34, 211, 238, 0.15);
+            --sidebar-w: 220px;
+            --header-h: 58px;
+            --radius: 10px;
+            --mono: "JetBrains Mono", monospace;
+            --sans: "Inter", system-ui, sans-serif;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: var(--sans);
+            background: var(--bg0);
+            color: var(--text);
+            font-size: 13px;
+            line-height: 1.45;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        body::before {
+            content: "";
+            position: fixed; inset: 0; pointer-events: none; z-index: 0;
+            background:
+                radial-gradient(ellipse 80% 50% at 20% -10%, rgba(99,102,241,0.12), transparent),
+                radial-gradient(ellipse 60% 40% at 90% 10%, rgba(34,211,238,0.08), transparent),
+                linear-gradient(rgba(34,211,238,0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(34,211,238,0.03) 1px, transparent 1px);
+            background-size: auto, auto, 48px 48px, 48px 48px;
+        }
+
+        /* ── Sidebar ── */
+        .sidebar {
+            position: fixed; left: 0; top: 0; bottom: 0; width: var(--sidebar-w);
+            background: linear-gradient(180deg, #0a0f1a 0%, #070b14 100%);
+            border-right: 1px solid var(--border);
+            z-index: 100;
+            display: flex; flex-direction: column;
+            padding: 18px 14px;
+        }
+        .brand {
+            display: flex; align-items: center; gap: 10px;
+            padding-bottom: 18px; border-bottom: 1px solid var(--border2);
+            margin-bottom: 16px;
+        }
+        .brand-icon {
+            width: 36px; height: 36px; border-radius: 8px;
+            background: linear-gradient(135deg, var(--accent2), var(--accent));
+            display: grid; place-items: center;
+            font-weight: 700; font-size: 11px; color: #000;
+            box-shadow: 0 0 20px var(--glow);
+        }
+        .brand h1 { font-size: 0.82rem; font-weight: 700; letter-spacing: 0.02em; }
+        .brand p { font-size: 0.65rem; color: var(--muted); font-family: var(--mono); }
+        .nav { flex: 1; display: flex; flex-direction: column; gap: 4px; }
+        .nav-item {
+            display: flex; align-items: center; gap: 10px;
+            padding: 10px 12px; border-radius: 8px;
+            color: var(--muted); font-size: 0.78rem; font-weight: 500;
+            cursor: pointer; transition: all 0.2s; border: 1px solid transparent;
+        }
+        .nav-item:hover { background: rgba(255,255,255,0.04); color: var(--text); }
+        .nav-item.active {
+            background: rgba(34,211,238,0.08);
+            border-color: var(--border);
+            color: var(--accent);
+        }
+        .nav-item svg { width: 16px; height: 16px; opacity: 0.7; }
+        .nav-item.active svg { opacity: 1; }
+        .sidebar-foot {
+            padding-top: 14px; border-top: 1px solid var(--border2);
+            font-family: var(--mono); font-size: 0.62rem; color: var(--muted);
+        }
+        .sidebar-foot strong { color: var(--accent); display: block; margin-bottom: 2px; }
+
+        /* ── Shell ── */
+        .shell {
+            margin-left: var(--sidebar-w);
+            min-height: 100vh;
+            position: relative; z-index: 1;
+        }
+        .topbar {
+            height: var(--header-h);
+            background: rgba(12,16,28,0.85);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 0 20px; position: sticky; top: 0; z-index: 50;
+        }
+        .topbar-left { display: flex; align-items: center; gap: 16px; }
+        .live-pill {
+            display: flex; align-items: center; gap: 7px;
+            padding: 5px 12px; border-radius: 20px;
+            background: rgba(52,211,153,0.1); border: 1px solid rgba(52,211,153,0.25);
+            font-size: 0.72rem; font-weight: 600; color: var(--ok);
+            font-family: var(--mono);
+        }
+        .live-pill.off {
+            background: rgba(248,113,113,0.1);
+            border-color: rgba(248,113,113,0.25);
+            color: var(--danger);
+        }
+        .live-dot {
+            width: 7px; height: 7px; border-radius: 50%;
+            background: var(--ok);
+            animation: pulse 1.5s infinite;
+        }
+        .live-pill.off .live-dot { background: var(--danger); animation: none; }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(52,211,153,0.5); }
+            50% { opacity: 0.7; box-shadow: 0 0 0 6px rgba(52,211,153,0); }
+        }
+        .session-id {
+            font-family: var(--mono); font-size: 0.68rem; color: var(--muted);
+        }
+        .session-id span { color: var(--accent); }
+        .clock {
+            font-family: var(--mono); font-size: 0.85rem; font-weight: 600;
+            color: var(--text); letter-spacing: 0.05em;
+        }
+        .topbar-right { display: flex; align-items: center; gap: 14px; }
+
+        /* ── Main grid ── */
+        .main { padding: 16px 18px 24px; }
+        .grid-main {
+            display: grid;
+            grid-template-columns: 1fr 340px;
+            gap: 14px;
+            margin-bottom: 14px;
+        }
+        @media (max-width: 1100px) {
+            .sidebar { display: none; }
+            .shell { margin-left: 0; }
+            .grid-main { grid-template-columns: 1fr; }
+        }
+
+        .panel {
+            background: linear-gradient(145deg, rgba(17,24,39,0.95), rgba(12,16,28,0.98));
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            overflow: hidden;
+        }
+        .panel-head {
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 10px 14px;
+            background: rgba(0,0,0,0.25);
+            border-bottom: 1px solid var(--border2);
+        }
+        .panel-head h2 {
+            font-size: 0.72rem; font-weight: 600;
+            text-transform: uppercase; letter-spacing: 0.08em;
+            color: var(--muted);
+        }
+        .panel-head .tag {
+            font-family: var(--mono); font-size: 0.62rem;
+            padding: 2px 8px; border-radius: 4px;
+            background: rgba(34,211,238,0.1); color: var(--accent);
+            border: 1px solid var(--border);
+        }
+        .panel-body { padding: 14px; }
+
+        /* ── Video ── */
+        .video-wrap {
+            position: relative; background: #000;
+            aspect-ratio: 16/10; min-height: 280px;
+        }
+        .video-wrap img {
+            width: 100%; height: 100%; object-fit: cover; display: block;
+        }
+        .video-hud {
+            position: absolute; inset: 0; pointer-events: none;
+            background: linear-gradient(180deg, rgba(0,0,0,0.5) 0%, transparent 25%, transparent 75%, rgba(0,0,0,0.4) 100%);
+        }
+        .hud-tl {
+            position: absolute; top: 12px; left: 12px;
+            font-family: var(--mono); font-size: 0.65rem;
+        }
+        .hud-rec {
+            display: inline-flex; align-items: center; gap: 5px;
+            color: var(--danger); font-weight: 600; margin-bottom: 4px;
+        }
+        .hud-rec::before {
+            content: ""; width: 8px; height: 8px; border-radius: 50%;
+            background: var(--danger); animation: pulse 1s infinite;
+        }
+        .hud-tr {
+            position: absolute; top: 12px; right: 12px;
+            text-align: right; font-family: var(--mono); font-size: 0.62rem; color: rgba(255,255,255,0.7);
+        }
+        .hud-bl {
+            position: absolute; bottom: 12px; left: 12px;
+            font-family: var(--mono); font-size: 0.62rem; color: rgba(255,255,255,0.6);
+        }
+        .hud-br {
+            position: absolute; bottom: 12px; right: 12px;
+            display: flex; gap: 6px;
+        }
+        .hud-chip {
+            padding: 3px 8px; border-radius: 4px;
+            background: rgba(0,0,0,0.6); border: 1px solid rgba(255,255,255,0.1);
+            font-family: var(--mono); font-size: 0.6rem;
+        }
+        .hud-chip.alert { border-color: rgba(248,113,113,0.5); color: var(--danger); }
+
+        /* ── Score ring ── */
+        .score-panel { text-align: center; }
+        .score-ring-wrap { position: relative; width: 160px; margin: 8px auto 12px; }
+        .score-ring-wrap svg { width: 100%; height: auto; transform: rotate(-90deg); }
+        .score-ring-bg { fill: none; stroke: rgba(255,255,255,0.06); stroke-width: 10; }
+        .score-ring-fg {
+            fill: none; stroke: url(#scoreGrad); stroke-width: 10;
+            stroke-linecap: round;
+            transition: stroke-dashoffset 0.6s ease;
+        }
+        .score-center {
+            position: absolute; inset: 0;
+            display: flex; flex-direction: column;
+            align-items: center; justify-content: center;
+        }
+        .score-val {
+            font-size: 2rem; font-weight: 700; line-height: 1;
+            background: linear-gradient(135deg, #fff, var(--accent));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        }
+        .score-lbl { font-size: 0.65rem; color: var(--muted); margin-top: 2px; }
+        .status-badge {
+            display: inline-block; padding: 6px 16px; border-radius: 20px;
+            font-size: 0.75rem; font-weight: 600; text-transform: uppercase;
+            letter-spacing: 0.06em; margin-bottom: 14px;
+        }
+        .status-badge.normal { background: rgba(52,211,153,0.15); color: var(--ok); border: 1px solid rgba(52,211,153,0.3); }
+        .status-badge.suspicious { background: rgba(251,191,36,0.15); color: var(--warn); border: 1px solid rgba(251,191,36,0.3); }
+        .status-badge.violation { background: rgba(248,113,113,0.15); color: var(--danger); border: 1px solid rgba(248,113,113,0.3); }
+        .status-badge.noface { background: rgba(100,116,139,0.2); color: var(--muted); border: 1px solid var(--border2); }
+
+        /* ── Metric cards ── */
+        .metrics {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+        }
+        .metric {
+            padding: 10px; border-radius: 8px;
+            background: rgba(0,0,0,0.25); border: 1px solid var(--border2);
+        }
+        .metric label {
+            display: block; font-size: 0.62rem; color: var(--muted);
+            text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 4px;
+        }
+        .metric strong { font-size: 0.9rem; font-family: var(--mono); }
+        .metric.danger strong { color: var(--danger); }
+        .metric.ok strong { color: var(--ok); }
+
+        /* ── Head compass ── */
+        .compass-wrap {
+            display: flex; align-items: center; gap: 14px;
+            margin-top: 12px; padding-top: 12px;
+            border-top: 1px solid var(--border2);
+        }
+        .compass {
+            width: 72px; height: 72px; border-radius: 50%;
+            border: 2px solid var(--border);
+            position: relative; flex-shrink: 0;
+            background: radial-gradient(circle, rgba(34,211,238,0.05), transparent);
+        }
+        .compass::before, .compass::after {
+            content: ""; position: absolute; background: rgba(255,255,255,0.08);
+        }
+        .compass::before { width: 1px; height: 100%; left: 50%; top: 0; }
+        .compass::after { height: 1px; width: 100%; top: 50%; left: 0; }
+        .compass-needle {
+            position: absolute; width: 3px; height: 28px;
+            background: var(--accent); border-radius: 2px;
+            left: 50%; top: 50%; transform-origin: bottom center;
+            margin-left: -1.5px; margin-top: -28px;
+            transition: transform 0.3s ease;
+            box-shadow: 0 0 8px var(--glow);
+        }
+        .compass-info { flex: 1; font-size: 0.72rem; }
+        .compass-info div { margin-bottom: 3px; }
+        .compass-info span { color: var(--muted); }
+
+        /* ── Bottom grid ── */
+        .grid-bottom {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 14px;
+        }
+        @media (max-width: 900px) { .grid-bottom { grid-template-columns: 1fr; } }
+
+        /* ── Alert feed ── */
+        .feed { max-height: 220px; overflow-y: auto; }
+        .feed-item {
+            display: flex; gap: 10px; padding: 8px 0;
+            border-bottom: 1px solid var(--border2);
+            font-size: 0.75rem;
+        }
+        .feed-time {
+            font-family: var(--mono); font-size: 0.65rem; color: var(--accent);
+            min-width: 52px;
+        }
+        .feed-msg { color: var(--text); flex: 1; }
+        .feed-empty { color: var(--muted); font-size: 0.75rem; padding: 20px 0; text-align: center; }
+
+        /* ── Pending ── */
+        .incident-card {
+            padding: 12px; margin-bottom: 8px; border-radius: 8px;
+            background: rgba(251,191,36,0.06);
+            border: 1px solid rgba(251,191,36,0.2);
+        }
+        .incident-card h4 { font-size: 0.78rem; margin-bottom: 4px; color: var(--warn); }
+        .incident-card p { font-size: 0.68rem; color: var(--muted); font-family: var(--mono); margin-bottom: 8px; }
+        .btn-row { display: flex; gap: 6px; }
+        .btn {
+            padding: 6px 14px; border: none; border-radius: 6px;
+            font-size: 0.72rem; font-weight: 600; cursor: pointer;
+            transition: opacity 0.2s;
+        }
+        .btn:hover { opacity: 0.85; }
+        .btn-approve { background: linear-gradient(135deg, #059669, #10b981); color: #fff; }
+        .btn-reject { background: rgba(100,116,139,0.4); color: #fff; border: 1px solid var(--border2); }
+
+        /* ── Table ── */
+        .table-wrap { max-height: 220px; overflow-y: auto; }
+        table { width: 100%; border-collapse: collapse; font-size: 0.72rem; }
+        th {
+            text-align: left; padding: 8px 6px;
+            color: var(--muted); font-weight: 600;
+            text-transform: uppercase; letter-spacing: 0.05em; font-size: 0.62rem;
+            border-bottom: 1px solid var(--border);
+            position: sticky; top: 0; background: var(--bg2);
+        }
+        td { padding: 8px 6px; border-bottom: 1px solid var(--border2); font-family: var(--mono); font-size: 0.68rem; }
+        tr:hover td { background: rgba(255,255,255,0.02); }
+        .badge {
+            display: inline-block; padding: 2px 7px; border-radius: 4px;
+            font-size: 0.6rem; font-weight: 600; text-transform: uppercase;
+        }
+        .badge-filed { background: rgba(52,211,153,0.12); color: var(--ok); }
+        .badge-pending { background: rgba(251,191,36,0.12); color: var(--warn); }
+
+        /* ── IoT ── */
+        .iot-grid { display: flex; flex-direction: column; gap: 8px; }
+        .iot-row {
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 10px 12px; border-radius: 8px;
+            background: rgba(0,0,0,0.2); border: 1px solid var(--border2);
+        }
+        .iot-row span { font-size: 0.75rem; }
+        .toggle {
+            width: 40px; height: 22px; border-radius: 11px;
+            background: rgba(100,116,139,0.4); cursor: pointer;
+            position: relative; transition: background 0.2s;
+        }
+        .toggle.on { background: rgba(34,211,238,0.4); }
+        .toggle::after {
+            content: ""; position: absolute;
+            width: 16px; height: 16px; border-radius: 50%;
+            background: #fff; top: 3px; left: 3px;
+            transition: transform 0.2s;
+        }
+        .toggle.on::after { transform: translateX(18px); background: var(--accent); }
+
+        /* ── Chart ── */
+        .chart-wrap { height: 80px; margin-top: 10px; }
+        canvas { width: 100%; height: 100%; display: block; }
+
+        /* ── URLs bar ── */
+        .url-bar {
+            display: flex; flex-wrap: wrap; gap: 12px; align-items: center;
+            padding: 10px 14px; margin-bottom: 14px;
+            background: rgba(99,102,241,0.06); border: 1px solid rgba(99,102,241,0.15);
+            border-radius: var(--radius); font-size: 0.72rem;
+        }
+        .url-bar a { color: var(--accent); text-decoration: none; font-family: var(--mono); }
+        .url-bar a:hover { text-decoration: underline; }
+        .url-bar label { color: var(--muted); }
+        .folder-bar {
+            display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+            margin-bottom: 14px;
+        }
+        .folder-btn {
+            padding: 8px 14px; border-radius: 6px; cursor: pointer;
+            font-size: 0.72rem; font-weight: 600; font-family: var(--sans);
+            border: 1px solid var(--border);
+            background: rgba(34, 211, 238, 0.08);
+            color: var(--accent);
+            transition: background 0.2s;
+        }
+        .folder-btn:hover { background: rgba(34, 211, 238, 0.18); }
+        .folder-btn.secondary {
+            background: rgba(255,255,255,0.04);
+            color: var(--text);
+            border-color: var(--border2);
+        }
+        .folder-hint {
+            font-size: 0.65rem; color: var(--muted); margin-bottom: 14px;
+            font-family: var(--mono);
+        }
+
+        /* ── AI modules strip ── */
+        .ai-strip {
+            display: flex; flex-wrap: wrap; gap: 8px;
+            margin-bottom: 14px;
+        }
+        .ai-mod {
+            display: flex; align-items: center; gap: 6px;
+            padding: 6px 12px; border-radius: 6px;
+            background: rgba(0,0,0,0.3); border: 1px solid var(--border2);
+            font-family: var(--mono); font-size: 0.65rem;
+        }
+        .ai-mod .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--ok); }
+        .ai-mod.off .dot { background: var(--muted); }
+
+        .section-hidden { display: none; }
+        ::-webkit-scrollbar { width: 5px; }
+        ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 3px; }
+
+        .threat-banner {
+            margin: 0 18px 14px; padding: 10px 16px; border-radius: var(--radius);
+            display: flex; align-items: center; justify-content: space-between;
+            font-family: var(--mono); font-size: 0.75rem; font-weight: 600;
+            border: 1px solid var(--border);
+        }
+        .threat-banner.CLEAR { background: rgba(52,211,153,0.08); color: var(--ok); border-color: rgba(52,211,153,0.25); }
+        .threat-banner.LOW { background: rgba(100,116,139,0.15); color: var(--muted); }
+        .threat-banner.MEDIUM { background: rgba(251,191,36,0.1); color: var(--warn); border-color: rgba(251,191,36,0.3); }
+        .threat-banner.HIGH { background: rgba(249,115,22,0.12); color: #fb923c; border-color: rgba(249,115,22,0.35); }
+        .threat-banner.CRITICAL { background: rgba(248,113,113,0.12); color: var(--danger); border-color: rgba(248,113,113,0.35); animation: threatPulse 1.2s infinite; }
+        @keyframes threatPulse { 0%,100%{opacity:1} 50%{opacity:0.75} }
+
+        .feed-toggle { display: flex; gap: 6px; }
+        .feed-btn {
+            padding: 3px 10px; border-radius: 4px; font-size: 0.62rem;
+            font-family: var(--mono); cursor: pointer; border: 1px solid var(--border2);
+            background: transparent; color: var(--muted);
+        }
+        .feed-btn.active { background: rgba(34,211,238,0.15); color: var(--accent); border-color: var(--border); }
+
+        .cheat-grid {
+            display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 8px; margin-bottom: 14px;
+        }
+        .cheat-mod {
+            padding: 10px 12px; border-radius: 8px;
+            background: rgba(0,0,0,0.25); border: 1px solid var(--border2);
+            font-size: 0.72rem;
+        }
+        .cheat-mod.triggered { border-color: rgba(248,113,113,0.45); background: rgba(248,113,113,0.06); }
+        .cheat-mod.active { border-color: rgba(251,191,36,0.35); background: rgba(251,191,36,0.05); }
+        .cheat-mod h4 { font-size: 0.72rem; margin-bottom: 2px; }
+        .cheat-mod .eng { font-family: var(--mono); font-size: 0.6rem; color: var(--muted); }
+        .cheat-mod .det { font-size: 0.65rem; color: var(--accent); margin-top: 4px; }
+        .cheat-mod .st {
+            display: inline-block; margin-top: 6px; padding: 2px 6px; border-radius: 3px;
+            font-size: 0.58rem; font-weight: 600; text-transform: uppercase;
+        }
+        .cheat-mod .st.clear { background: rgba(52,211,153,0.12); color: var(--ok); }
+        .cheat-mod .st.watch { background: rgba(251,191,36,0.12); color: var(--warn); }
+        .cheat-mod .st.alert { background: rgba(248,113,113,0.15); color: var(--danger); }
+
+        .prog-row { margin-top: 10px; }
+        .prog-label { display: flex; justify-content: space-between; font-size: 0.62rem; color: var(--muted); margin-bottom: 3px; }
+        .prog-bar { height: 4px; background: rgba(255,255,255,0.06); border-radius: 2px; overflow: hidden; }
+        .prog-fill { height: 100%; background: linear-gradient(90deg, var(--accent2), var(--accent)); transition: width 0.3s; border-radius: 2px; }
+        .prog-fill.danger { background: linear-gradient(90deg, #f97316, var(--danger)); }
+    </style>
+</head>
+<body>
+
+<aside class="sidebar">
+    <div class="brand">
+        <div class="brand-icon">SEM</div>
+        <div>
+            <h1>Smart Exam Monitor</h1>
+            <p>Command Center v{{ dashboard_version }}</p>
+        </div>
+    </div>
+    <nav class="nav">
+        <div class="nav-item active" data-section="command">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+            Command Center
+        </div>
+        <div class="nav-item" data-section="incidents">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            Incidents
+        </div>
+        <div class="nav-item" data-section="analytics">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+            Analytics
+        </div>
+        <div class="nav-item" data-section="iot">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
+            IoT Control
+        </div>
+    </nav>
+    <div class="sidebar-foot">
+        <strong>{{ camera_model }}</strong>
+        RTSP · CheatingDetector<br>
+        YOLOv8 · MediaPipe
+    </div>
+</aside>
+
+<div class="shell">
+    <header class="topbar">
+        <div class="topbar-left">
+            <div class="live-pill" id="livePill">
+                <span class="live-dot"></span>
+                <span id="liveText">CONNECTING</span>
+            </div>
+            <div class="session-id">SESSION <span id="sessionId">SEM-0000</span></div>
+        </div>
+        <div class="clock" id="clock">--:--:--</div>
+        <div class="topbar-right">
+            <div class="session-id" id="camMeta">{{ camera_model }}</div>
+        </div>
+    </header>
+
+    <div class="main">
+        <div class="threat-banner CLEAR" id="threatBanner">
+            <span>THREAT LEVEL: <strong id="threatLevel">CLEAR</strong></span>
+            <span id="threatDetail">Cheating detection engine idle</span>
+        </div>
+
+        <!-- Command Center -->
+        <div id="sec-command">
+            <div class="url-bar" id="links">Loading network endpoints...</div>
+
+            <div class="folder-bar">
+                <button type="button" class="folder-btn" onclick="openFolder('data')">📁 Open Data Folder</button>
+                <button type="button" class="folder-btn secondary" onclick="openFolder('evidence')">🖼 Evidence (Photos/Video)</button>
+                <button type="button" class="folder-btn secondary" onclick="openFolder('incidents')">📋 Police Reports</button>
+            </div>
+            <div class="folder-hint" id="folderHint">Opens on this PC (Exam server) — not on phone browser</div>
+
+            <div class="panel" style="margin-bottom:14px">
+                <div class="panel-head">
+                    <h2>Cheating Detection Engine</h2>
+                    <span class="tag">CheatingDetector · Integrated</span>
+                </div>
+                <div class="panel-body">
+                    <div class="cheat-grid" id="cheatModules">Loading modules...</div>
+                    <div class="prog-row">
+                        <div class="prog-label"><span>Head Turn Timer</span><span id="lookProgLbl">0 / 10s</span></div>
+                        <div class="prog-bar"><div class="prog-fill" id="lookProg" style="width:0%"></div></div>
+                    </div>
+                    <div class="prog-row">
+                        <div class="prog-label"><span>Eye Gaze Timer</span><span id="eyeProgLbl">0 / 5s</span></div>
+                        <div class="prog-bar"><div class="prog-fill" id="eyeProg" style="width:0%"></div></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid-main">
+                <div class="panel">
+                    <div class="panel-head">
+                        <h2>Live Surveillance Feed</h2>
+                        <div style="display:flex;align-items:center;gap:8px">
+                            <div class="feed-toggle">
+                                <button class="feed-btn" id="btnRaw" onclick="setFeed('raw')">RAW</button>
+                                <button class="feed-btn active" id="btnAi" onclick="setFeed('ai')">AI MARKERS</button>
+                            </div>
+                            <span class="tag" id="liveTag">CH-01 · {{ camera_model }}</span>
+                        </div>
+                    </div>
+                    <div class="video-wrap">
+                        <img id="liveImg" src="/video_feed/ai?v={{ dashboard_version }}" alt="AI detection feed">
+                        <div class="video-hud">
+                            <div class="hud-tl">
+                                <div class="hud-rec">REC</div>
+                                <div id="hudDate">--</div>
+                            </div>
+                            <div class="hud-tr">
+                                <div id="hudRes">1280×720</div>
+                                <div>AI OVERLAY</div>
+                            </div>
+                            <div class="hud-bl" id="hudCam">{{ camera_model }} · stream2</div>
+                            <div class="hud-br">
+                                <span class="hud-chip" id="hudPersons">P:0</span>
+                                <span class="hud-chip" id="hudPhone">PHONE:—</span>
+                                <span class="hud-chip" id="hudFace">FACE:—</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <div class="panel-head">
+                        <h2>Student Integrity Score</h2>
+                        <span class="tag">REAL-TIME</span>
+                    </div>
+                    <div class="panel-body score-panel">
+                        <div id="statusBadge" class="status-badge normal">Normal</div>
+                        <div class="score-ring-wrap">
+                            <svg viewBox="0 0 120 120">
+                                <defs>
+                                    <linearGradient id="scoreGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                                        <stop offset="0%" stop-color="#6366f1"/>
+                                        <stop offset="100%" stop-color="#22d3ee"/>
+                                    </linearGradient>
+                                </defs>
+                                <circle class="score-ring-bg" cx="60" cy="60" r="50"/>
+                                <circle class="score-ring-fg" id="scoreRing" cx="60" cy="60" r="50"
+                                    stroke-dasharray="314" stroke-dashoffset="0"/>
+                            </svg>
+                            <div class="score-center">
+                                <div class="score-val" id="scoreVal">100</div>
+                                <div class="score-lbl">INTEGRITY %</div>
+                            </div>
+                        </div>
+                        <div class="metrics">
+                            <div class="metric" id="mPhone"><label>Phone</label><strong>No</strong></div>
+                            <div class="metric"><label>Persons</label><strong id="mPersons">0</strong></div>
+                            <div class="metric"><label>Head</label><strong id="mHead">CENTER</strong></div>
+                            <div class="metric"><label>Gaze</label><strong id="mGaze">CENTER</strong></div>
+                            <div class="metric"><label>Look Away</label><strong id="mLook">0s</strong></div>
+                            <div class="metric"><label>Eye Away</label><strong id="mEye">0s</strong></div>
+                        </div>
+                        <div class="compass-wrap">
+                            <div class="compass">
+                                <div class="compass-needle" id="compassNeedle"></div>
+                            </div>
+                            <div class="compass-info">
+                                <div><span>Yaw:</span> <strong id="yawVal">0°</strong></div>
+                                <div><span>Pitch:</span> <strong id="pitchVal">0°</strong></div>
+                                <div><span>Threshold:</span> 45°</div>
+                            </div>
+                        </div>
+                        <div class="chart-wrap">
+                            <canvas id="scoreChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid-bottom">
+                <div class="panel">
+                    <div class="panel-head"><h2>Active Disturbances</h2><span class="tag" id="distCount">0</span></div>
+                    <div class="panel-body">
+                        <div class="feed" id="distFeed"><div class="feed-empty">No active disturbances</div></div>
+                    </div>
+                </div>
+                <div class="panel">
+                    <div class="panel-head"><h2>Event Timeline</h2><span class="tag">LIVE</span></div>
+                    <div class="panel-body">
+                        <div class="feed" id="alertFeed"><div class="feed-empty">No recent alerts</div></div>
+                    </div>
+                </div>
+                <div class="panel">
+                    <div class="panel-head"><h2>Quick IoT</h2><span class="tag">SIM</span></div>
+                    <div class="panel-body">
+                        <div class="iot-grid">
+                            <div class="iot-row"><span>💡 Exam Room Light</span><div class="toggle on" id="togLight" onclick="toggleIoT('light')"></div></div>
+                            <div class="iot-row"><span>🚪 Door Lock</span><div class="toggle on" id="togDoor" onclick="toggleIoT('door')"></div></div>
+                            <div class="iot-row"><span>🪟 Window</span><div class="toggle on" id="togWindow" onclick="toggleIoT('window')"></div></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Incidents -->
+        <div id="sec-incidents" class="section-hidden">
+            <div class="grid-bottom" style="grid-template-columns:1fr 1fr;">
+                <div class="panel">
+                    <div class="panel-head"><h2>Pending Approval Queue</h2><span class="tag" id="pendingCount">0</span></div>
+                    <div class="panel-body" id="pending">No pending incidents</div>
+                </div>
+                <div class="panel">
+                    <div class="panel-head">
+                        <h2>Violation Registry</h2>
+                        <button type="button" class="folder-btn secondary" style="margin:0;padding:4px 10px;font-size:0.65rem" onclick="openFolder('data')">📁 Open Folder</button>
+                    </div>
+                    <div class="panel-body table-wrap">
+                        <table>
+                            <thead><tr><th>Timestamp</th><th>Status</th><th>Violation</th><th>Score</th></tr></thead>
+                            <tbody id="log"><tr><td colspan="4">No records</td></tr></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Analytics -->
+        <div id="sec-analytics" class="section-hidden">
+            <div class="panel">
+                <div class="panel-head"><h2>Disturbance Log (Session)</h2><span class="tag">LAST 30</span></div>
+                <div class="panel-body table-wrap">
+                    <table>
+                        <thead><tr><th>Time</th><th>Type</th><th>Label</th><th>Detail</th></tr></thead>
+                        <tbody id="distLog"><tr><td colspan="4">Loading...</td></tr></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- IoT full -->
+        <div id="sec-iot" class="section-hidden">
+            <div class="panel" style="max-width:480px;">
+                <div class="panel-head"><h2>IoT Device Control</h2><span class="tag">HTTP API</span></div>
+                <div class="panel-body iot-grid">
+                    <div class="iot-row"><span>💡 Exam Room Light</span><div class="toggle on" id="togLight2" onclick="toggleIoT('light')"></div></div>
+                    <div class="iot-row"><span>🚪 Door Lock</span><div class="toggle on" id="togDoor2" onclick="toggleIoT('door')"></div></div>
+                    <div class="iot-row"><span>🪟 Window Shutters</span><div class="toggle on" id="togWindow2" onclick="toggleIoT('window')"></div></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+        const CAM_MODEL = {{ camera_model|tojson }};
+        const DASH_VER = {{ dashboard_version|tojson }};
+        const DEFAULT_AI = {{ default_ai_feed|tojson }};
+        let feedMode = DEFAULT_AI ? 'ai' : 'raw';
+
+        function setFeed(mode) {
+            feedMode = mode;
+            document.getElementById('btnRaw').classList.toggle('active', mode === 'raw');
+            document.getElementById('btnAi').classList.toggle('active', mode === 'ai');
+            document.getElementById('liveImg').src =
+                (mode === 'ai' ? '/video_feed/ai' : '/video_feed') + '?v=' + DASH_VER + '&_=' + Date.now();
+            document.querySelector('.hud-tr div:last-child').textContent =
+                mode === 'ai' ? 'AI OVERLAY ON' : 'RAW STREAM';
+        }
+
+        function renderCheatModules(modules) {
+            const el = document.getElementById('cheatModules');
+            if (!modules || !modules.length) {
+                el.innerHTML = '<div class="cheat-mod"><h4>Waiting for engine...</h4></div>';
+                return;
+            }
+            el.innerHTML = modules.map(m => {
+                const cls = m.triggered ? 'triggered' : (m.active ? 'active' : '');
+                const st = m.triggered ? 'alert' : (m.active ? 'watch' : 'clear');
+                const stTxt = m.triggered ? 'TRIGGERED' : (m.active ? 'MONITORING' : 'CLEAR');
+                return `<div class="cheat-mod ${cls}">
+                    <h4>${m.name}</h4>
+                    <div class="eng">${m.engine}</div>
+                    <div class="det">${m.detail}</div>
+                    <span class="st ${st}">${stTxt}</span>
+                </div>`;
+            }).join('');
+        }
+
+        function updateThreat(level, disturbances) {
+            const banner = document.getElementById('threatBanner');
+            banner.className = 'threat-banner ' + (level || 'CLEAR');
+            document.getElementById('threatLevel').textContent = level || 'CLEAR';
+            document.getElementById('threatDetail').textContent =
+                disturbances && disturbances.length
+                    ? disturbances.join(' · ')
+                    : 'All detection modules nominal';
+        }
+
+        function updateTimers(d) {
+            const th = d.thresholds || { look_away_sec: 10, eye_away_sec: 5 };
+            const lookPct = Math.min(100, (d.look_away_seconds / th.look_away_sec) * 100);
+            const eyePct = Math.min(100, (d.eye_away_seconds / th.eye_away_sec) * 100);
+            document.getElementById('lookProg').style.width = lookPct + '%';
+            document.getElementById('lookProg').className = 'prog-fill' + (lookPct >= 100 ? ' danger' : '');
+            document.getElementById('eyeProg').style.width = eyePct + '%';
+            document.getElementById('eyeProg').className = 'prog-fill' + (eyePct >= 100 ? ' danger' : '');
+            document.getElementById('lookProgLbl').textContent =
+                (d.look_away_seconds || 0) + ' / ' + th.look_away_sec + 's';
+            document.getElementById('eyeProgLbl').textContent =
+                (d.eye_away_seconds || 0) + ' / ' + th.eye_away_sec + 's';
+        }
+const CIRC = 314;
+let scoreHistory = [];
+let lastData = {};
+
+document.getElementById('sessionId').textContent =
+    'SEM-' + Date.now().toString(36).toUpperCase().slice(-6);
+
+function tickClock() {
+    const n = new Date();
+    document.getElementById('clock').textContent = n.toLocaleTimeString('en-GB');
+    document.getElementById('hudDate').textContent = n.toLocaleDateString('en-GB') + ' ' + n.toLocaleTimeString('en-GB');
+}
+setInterval(tickClock, 1000);
+tickClock();
+
+/* Nav */
+document.querySelectorAll('.nav-item').forEach(el => {
+    el.addEventListener('click', () => {
+        document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+        el.classList.add('active');
+        ['command','incidents','analytics','iot'].forEach(s => {
+            document.getElementById('sec-' + s).classList.toggle('section-hidden', s !== el.dataset.section);
+        });
+    });
+});
+
+function statusClass(s) {
+    s = (s || '').toLowerCase();
+    if (s === 'violation') return 'violation';
+    if (s === 'suspicious') return 'suspicious';
+    if (s === 'no face') return 'noface';
+    return 'normal';
+}
+
+function setScoreRing(pct) {
+    const off = CIRC - (CIRC * Math.max(0, Math.min(100, pct)) / 100);
+    document.getElementById('scoreRing').style.strokeDashoffset = off;
+    document.getElementById('scoreVal').textContent = Math.round(pct);
+}
+
+function drawChart() {
+    const c = document.getElementById('scoreChart');
+    const ctx = c.getContext('2d');
+    const w = c.width = c.offsetWidth * 2;
+    const h = c.height = c.offsetHeight * 2;
+    ctx.clearRect(0, 0, w, h);
+    if (scoreHistory.length < 2) return;
+    const pad = 8;
+    ctx.strokeStyle = 'rgba(34,211,238,0.6)';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    scoreHistory.forEach((v, i) => {
+        const x = pad + (i / (scoreHistory.length - 1)) * (w - pad * 2);
+        const y = h - pad - (v / 100) * (h - pad * 2);
+        i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+    });
+    ctx.stroke();
+    const g = ctx.createLinearGradient(0, 0, 0, h);
+    g.addColorStop(0, 'rgba(34,211,238,0.2)');
+    g.addColorStop(1, 'rgba(34,211,238,0)');
+    ctx.lineTo(w - pad, h - pad);
+    ctx.lineTo(pad, h - pad);
+    ctx.closePath();
+    ctx.fillStyle = g;
+    ctx.fill();
+}
+
+async function toggleIoT(device) {
+    const iot = lastData.iot || {};
+    let body = {};
+    if (device === 'light') body = { on: !iot.light };
+    if (device === 'door') body = { locked: !iot.door_locked };
+    if (device === 'window') body = { closed: !iot.window_closed };
+    await fetch('/api/iot/' + device, { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify(body) });
+    refresh();
+}
+
+function syncIoT(iot) {
+    if (!iot) return;
+    [['togLight','togLight2', iot.light], ['togDoor','togDoor2', iot.door_locked], ['togWindow','togWindow2', iot.window_closed]]
+        .forEach(([a,b,val]) => {
+            [a,b].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.classList.toggle('on', !!val);
+            });
+        });
+}
+
+function setMod(id, on) {
+    const el = document.getElementById(id);
+    if (el) el.classList.toggle('off', !on);
+}
+
+async function refresh() {
+    const ts = Date.now();
+    const [netR, statR] = await Promise.all([
+        fetch('/api/network?_=' + ts), fetch('/api/status?_=' + ts)
+    ]);
+    const net = await netR.json();
+    const d = await statR.json();
+    lastData = d;
+    const model = d.camera_model || net.camera_model || CAM_MODEL;
+
+    document.getElementById('links').innerHTML =
+        `<label>Laptop</label> <a href="${net.laptop_url}">${net.laptop_url}</a>` +
+        `<label style="margin-left:12px">Mobile</label> <a href="${net.mobile_url}">${net.mobile_url}</a>` +
+        `<label style="margin-left:12px">Version</label> <span style="font-family:var(--mono);color:var(--accent)">v${DASH_VER}</span>`;
+
+    const pill = document.getElementById('livePill');
+    pill.className = 'live-pill' + (d.camera_ok ? '' : ' off');
+    document.getElementById('liveText').textContent = d.camera_ok ? 'LIVE' : 'OFFLINE';
+    document.getElementById('camMeta').textContent = model;
+    document.getElementById('liveTag').textContent = 'CH-01 · ' + model;
+    document.getElementById('hudCam').textContent = model + ' · RTSP';
+
+    setScoreRing(d.score);
+    scoreHistory.push(d.score);
+    if (scoreHistory.length > 40) scoreHistory.shift();
+    drawChart();
+
+    const badge = document.getElementById('statusBadge');
+    badge.textContent = d.student_status;
+    badge.className = 'status-badge ' + statusClass(d.student_status);
+
+    document.getElementById('mPersons').textContent = d.person_count;
+    document.getElementById('mHead').textContent = d.head_direction;
+    document.getElementById('mGaze').textContent = d.gaze_direction;
+    document.getElementById('mLook').textContent = (d.look_away_seconds || 0) + 's';
+    document.getElementById('mEye').textContent = (d.eye_away_seconds || 0) + 's';
+    const mp = document.getElementById('mPhone');
+    mp.querySelector('strong').textContent = d.phone_detected ? 'DETECTED' : 'Clear';
+    mp.className = 'metric' + (d.phone_detected ? ' danger' : ' ok');
+
+    document.getElementById('yawVal').textContent = (d.head_yaw || 0) + '°';
+    document.getElementById('pitchVal').textContent = (d.head_pitch || 0) + '°';
+    document.getElementById('compassNeedle').style.transform =
+        'rotate(' + (d.head_yaw || 0) + 'deg)';
+
+    document.getElementById('hudPersons').textContent = 'P:' + d.person_count;
+    const hp = document.getElementById('hudPhone');
+    hp.textContent = d.phone_detected ? 'PHONE:YES' : 'PHONE:—';
+    hp.className = 'hud-chip' + (d.phone_detected ? ' alert' : '');
+    document.getElementById('hudFace').textContent = d.face_detected ? 'FACE:OK' : 'FACE:—';
+
+    renderCheatModules(d.detection_modules);
+    updateThreat(d.threat_level, d.active_disturbances);
+    updateTimers(d);
+
+    syncIoT(d.iot);
+
+    const dists = d.active_disturbances || [];
+    document.getElementById('distCount').textContent = dists.length;
+    const df = document.getElementById('distFeed');
+    if (dists.length) {
+        df.innerHTML = dists.map(m =>
+            `<div class="feed-item"><span class="feed-time">NOW</span><span class="feed-msg">${m}</span></div>`
+        ).join('');
+    } else {
+        df.innerHTML = '<div class="feed-empty">No active disturbances — all clear</div>';
+    }
+
+    const alerts = d.alerts || [];
+    const af = document.getElementById('alertFeed');
+    if (alerts.length) {
+        af.innerHTML = alerts.slice(0, 15).map(a =>
+            `<div class="feed-item"><span class="feed-time">${a.time||''}</span><span class="feed-msg">${a.message||''} <span style="color:var(--muted)">(${a.score||''}%)</span></span></div>`
+        ).join('');
+    } else {
+        af.innerHTML = '<div class="feed-empty">No recent alerts</div>';
+    }
+
+    const pending = d.pending_incidents || [];
+    document.getElementById('pendingCount').textContent = pending.length;
+    const pb = document.getElementById('pending');
+    if (pending.length) {
+        pb.innerHTML = pending.map(p =>
+            `<div class="incident-card">
+                <h4>${p.label}</h4>
+                <p>${p.id} · ${p.timestamp}</p>
+                <div class="btn-row">
+                    <button class="btn btn-approve" onclick="approve('${p.id}')">Approve & File Report</button>
+                    <button class="btn btn-reject" onclick="reject('${p.id}')">Reject</button>
+                </div>
+            </div>`
+        ).join('');
+    } else {
+        pb.innerHTML = '<div class="feed-empty">Queue empty — no pending incidents</div>';
+    }
+
+    const dlog = document.getElementById('distLog');
+    const disturbances = d.disturbances || [];
+    if (disturbances.length) {
+        dlog.innerHTML = disturbances.map(r =>
+            `<tr><td>${r.timestamp||''}</td><td>${r.violation_type||''}</td><td>${r.label||''}</td><td>${r.detail||''}</td></tr>`
+        ).join('');
+    } else {
+        dlog.innerHTML = '<tr><td colspan="4">No disturbances logged</td></tr>';
+    }
+}
+
+async function loadLog() {
+    const rows = await (await fetch('/api/violations?_=' + Date.now())).json();
+    const log = document.getElementById('log');
+    if (!rows.length) {
+        log.innerHTML = '<tr><td colspan="4">No records</td></tr>';
+        return;
+    }
+    log.innerHTML = rows.slice(0, 40).map(r => {
+        const st = (r.status || 'filed').toLowerCase();
+        const cls = st === 'pending' ? 'badge-pending' : 'badge-filed';
+        return `<tr><td>${r.timestamp||''}</td><td><span class="badge ${cls}">${r.status||'filed'}</span></td>` +
+            `<td>${r.label||r.violation_type||''}</td><td>${r.score||''}</td></tr>`;
+    }).join('');
+}
+
+async function openFolder(kind) {
+    try {
+        const r = await fetch('/api/open-folder', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ kind }),
+        });
+        const j = await r.json();
+        const hint = document.getElementById('folderHint');
+        if (j.ok) {
+            hint.textContent = 'Opened: ' + j.path;
+            hint.style.color = 'var(--ok)';
+        } else {
+            hint.textContent = 'Failed: ' + (j.error || j.path);
+            hint.style.color = 'var(--danger)';
+        }
+    } catch (e) {
+        document.getElementById('folderHint').textContent = 'Error: ' + e.message;
+    }
+}
+
+async function approve(id) {
+    await fetch('/api/incidents/' + id + '/approve', { method: 'POST' });
+    refresh(); loadLog();
+}
+async function reject(id) {
+    await fetch('/api/incidents/' + id + '/reject', { method: 'POST' });
+    refresh(); loadLog();
+}
+
+setInterval(refresh, 1500);
+        setInterval(loadLog, 4000);
+        window.addEventListener('resize', drawChart);
+        setFeed(feedMode);
+        refresh(); loadLog();
+</script>
+</body>
+</html>

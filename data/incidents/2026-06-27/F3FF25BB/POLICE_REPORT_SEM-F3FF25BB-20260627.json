@@ -1,0 +1,37 @@
+{
+  "id": "F3FF25BB",
+  "status": "pending",
+  "violation_type": "phone",
+  "label": "Mobile Phone Usage",
+  "alert_message": "PHONE DETECTED",
+  "timestamp": "2026-06-27 14:57:28",
+  "score": 80.0,
+  "student": {
+    "id": "STU-001",
+    "name": "Ahmed Mohamed Hassan",
+    "seat_number": "A-14",
+    "student_id": "2024001234",
+    "exam_name": "Final Mathematics Exam",
+    "room": "Hall B",
+    "photo": "C:\\Users\\MEGA TECH\\Desktop\\Smart_Exam_Monitoring\\assets/default_student.png"
+  },
+  "head_angles": {},
+  "evidence_paths": [
+    "C:\\Users\\MEGA TECH\\Desktop\\Smart_Exam_Monitoring\\data\\incidents\\2026-06-27\\F3FF25BB\\cheating_moment_01.jpg",
+    "C:\\Users\\MEGA TECH\\Desktop\\Smart_Exam_Monitoring\\data\\incidents\\2026-06-27\\F3FF25BB\\cheating_moment_02.jpg",
+    "C:\\Users\\MEGA TECH\\Desktop\\Smart_Exam_Monitoring\\data\\incidents\\2026-06-27\\F3FF25BB\\cheating_moment_03.jpg",
+    "C:\\Users\\MEGA TECH\\Desktop\\Smart_Exam_Monitoring\\data\\incidents\\2026-06-27\\F3FF25BB\\cheating_moment_04.jpg",
+    "C:\\Users\\MEGA TECH\\Desktop\\Smart_Exam_Monitoring\\data\\incidents\\2026-06-27\\F3FF25BB\\cheating_moment_05.jpg"
+  ],
+  "summary_bullets": [
+    "Violation: Mobile Phone Usage",
+    "Student: Ahmed Mohamed Hassan | Seat A-14 | ID 2024001234",
+    "Exam: Final Mathematics Exam | Room: Hall B",
+    "Alert: PHONE DETECTED",
+    "Head Yaw: N/A\u00b0 | Pitch: N/A\u00b0 | Dir: N/A",
+    "Score after approval: 80%",
+    "Cheating-moment photos: 5 (frames at violation time only)"
+  ],
+  "reviewer": "Proctor",
+  "approved_at": "2026-06-27 14:59:10"
+}

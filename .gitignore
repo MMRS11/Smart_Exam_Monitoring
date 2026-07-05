@@ -1,0 +1,17 @@
+venv/
+venv312/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+*.log
+
+.env
+
+.vscode/
+.idea/
+
+*.jpg
+*.jpeg
+*.png

@@ -1,0 +1,42 @@
+{
+  "id": "615602A3",
+  "status": "pending",
+  "violation_type": "look_away",
+  "label": "Head Turn Away",
+  "alert_message": "HEAD TURN ALERT",
+  "timestamp": "2026-07-05 15:28:53",
+  "score": 85.0,
+  "student": {
+    "id": "STU-001",
+    "name": "Ahmed Mohamed Hassan",
+    "seat_number": "A-14",
+    "student_id": "2024001234",
+    "exam_name": "Final Mathematics Exam",
+    "room": "Hall B",
+    "photo": "C:\\Users\\MEGA TECH\\Desktop\\Smart_Exam_Monitoring\\assets/default_student.png"
+  },
+  "head_angles": {
+    "yaw": 2.4,
+    "pitch": -179.6,
+    "direction": "UP"
+  },
+  "evidence_paths": [
+    "C:\\Users\\MEGA TECH\\Desktop\\Smart_Exam_Monitoring\\data\\incidents\\2026-07-05\\615602A3\\student_at_violation.jpg",
+    "C:\\Users\\MEGA TECH\\Desktop\\Smart_Exam_Monitoring\\data\\incidents\\2026-07-05\\615602A3\\cheating_moment_01.jpg",
+    "C:\\Users\\MEGA TECH\\Desktop\\Smart_Exam_Monitoring\\data\\incidents\\2026-07-05\\615602A3\\cheating_moment_02.jpg",
+    "C:\\Users\\MEGA TECH\\Desktop\\Smart_Exam_Monitoring\\data\\incidents\\2026-07-05\\615602A3\\cheating_moment_03.jpg",
+    "C:\\Users\\MEGA TECH\\Desktop\\Smart_Exam_Monitoring\\data\\incidents\\2026-07-05\\615602A3\\cheating_moment_04.jpg",
+    "C:\\Users\\MEGA TECH\\Desktop\\Smart_Exam_Monitoring\\data\\incidents\\2026-07-05\\615602A3\\cheating_moment_05.jpg"
+  ],
+  "summary_bullets": [
+    "Violation: Head Turn Away",
+    "Student: Ahmed Mohamed Hassan | Seat A-14 | ID 2024001234",
+    "Exam: Final Mathematics Exam | Room: Hall B",
+    "Alert: HEAD TURN ALERT",
+    "Head Yaw: 2.4\u00b0 | Pitch: -179.6\u00b0 | Dir: UP",
+    "Score after approval: 85%",
+    "Cheating-moment photos: 5 (frames at violation time only)"
+  ],
+  "reviewer": "Proctor",
+  "approved_at": "2026-07-05 15:29:14"
+}
